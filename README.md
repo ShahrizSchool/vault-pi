@@ -13,13 +13,13 @@ not by reading its configuration.
 - Containers against virtualization, images and layers, Dockerfiles, Compose, networking, volumes, container security practices.
 - TryHackMe rooms plus sandbox practice. Storage, database, and transport decisions locked.
 
-[Detail](phases/phase-00-container-fundamentals.md)
+[Phase 0 Report](phases/phase-00-container-fundamentals.md)
 
 ### Phase 1 - Host provisioning
 
 - Flashed Lite 64-bit headless. Key-only SSH from first boot. Non-default username. Full patch. DHCP reservation.
 
-[Detail](phases/phase-01-host-provisioning.md)
+[Phase 1 Report](phases/phase-01-host-provisioning.md)
 
 ### Phase 2 - Host hardening
 
@@ -37,7 +37,7 @@ not by reading its configuration.
 - Bootloader firmware updated
 - Private key backed up to a second location
 
-[Detail](phases/phase-02-host-hardening.md)
+[Phase 2 Report](phases/phase-02-host-hardening.md)
 
 ### Phase 3 - Mesh VPN and network isolation
 
@@ -50,7 +50,7 @@ not by reading its configuration.
 - Firewall rewritten to accept SSH on the VPN interface only
 - Local network path confirmed closed
 
-[Detail](phases/phase-03-mesh-vpn-isolation.md)
+[Phase 3 Report](phases/phase-03-mesh-vpn-isolation.md)
 
 ### Phase 4 - Isolation verification
 

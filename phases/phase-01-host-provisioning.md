@@ -19,8 +19,6 @@ the configuration I am actually running.
 I adapted the hardening steps from an existing Ubuntu Server build instead of
 copying them. The concepts transfer. The commands and paths do not.
 
----
-
 ## Key management
 
 I generated a dedicated keypair for this host instead of reusing an existing
@@ -55,8 +53,6 @@ protection shifts entirely onto workstation login security.
 I do not use the agent persistently. I enter the passphrase per session. Where
 friction is high I add the key at the start of a work session and clear it
 explicitly at the end.
-
----
 
 ## Provisioning
 
@@ -101,8 +97,6 @@ Otherwise the client offers every available key in turn until one is accepted,
 which discloses my key inventory to every host I contact, including untrusted
 ones.
 
----
-
 ## Network finding, gateway status interface
 
 I found this while configuring the DHCP reservation.
@@ -141,8 +135,6 @@ own.
 mode reduces the gateway's visible inventory to one device and moves the real
 inventory onto equipment with authentication I manage. It is the same hardware
 purchase as the deferred VLAN work, now with two justifications.
-
----
 
 ## Troubleshooting log
 
@@ -241,8 +233,6 @@ platform's older shell also writes a byte-order mark when using UTF-8 encoding,
 which some SSH builds mishandle, so I used ASCII for a file that contains only
 plain characters.
 
----
-
 ## Lessons carried forward
 
 - **Verify artifacts, do not trust tools.** Confirm generated configuration
@@ -259,20 +249,3 @@ plain characters.
 - **Invisible input hides configuration errors.** Non-echoing prompts conceal
   keyboard layout problems, so test input where it is visible
 
----
-
-## Exit criteria
-
-| Criterion | Status |
-|---|---|
-| Key-only SSH works, password authentication never enabled | Met |
-| Address reserved at the gateway and verified across a reboot | Met |
-| Fully patched | Met |
-| Vendor remote-access service disabled | Met |
-| Private key backed up to a second location | Met |
-
-Next is Phase 2, host hardening.
-
----
-
-[Phase 0](phase-00-container-fundamentals.md) · [README](../README.md)
