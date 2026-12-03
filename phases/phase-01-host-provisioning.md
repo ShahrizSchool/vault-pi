@@ -4,10 +4,6 @@ I provisioned a headless host reachable over key-only SSH at a reserved address,
 fully patched. Hardening is a separate phase so it starts from a baseline I know
 is good.
 
-**Status:** complete.
-
----
-
 ## Distribution
 
 I chose the hardware vendor's Debian-based distribution over general-purpose ARM

@@ -10,34 +10,47 @@ not by reading its configuration.
 
 ### Phase 0 - Container fundamentals
 
-Containers against virtualization, images and layers, Dockerfiles, Compose,
-networking, volumes, container security practices. TryHackMe rooms plus sandbox
-practice. Storage, database, and transport decisions locked.
+- Containers against virtualization, images and layers, Dockerfiles, Compose, networking, volumes, container security practices.
+- TryHackMe rooms plus sandbox practice. Storage, database, and transport decisions locked.
+
 [Detail](phases/phase-00-container-fundamentals.md)
 
 ### Phase 1 - Host provisioning
 
-Flashed Lite 64-bit headless. Key-only SSH from first boot. Non-default
-username. Full patch. DHCP reservation.
+- Flashed Lite 64-bit headless. Key-only SSH from first boot. Non-default username. Full patch. DHCP reservation.
+
 [Detail](phases/phase-01-host-provisioning.md)
 
 ### Phase 2 - Host hardening
 
 - ed25519 key-only SSH, password authentication disabled
-- Root login locked
-- Host firewall enabled, default deny inbound
-- Intrusion prevention watching the SSH service
+- SSH account whitelist, agent and TCP forwarding disabled
+- Root login refused over SSH and root account locked
+- Sudo password requirement verified
+- Host firewall enabled, default deny inbound, IPv4 and IPv6
+- Intrusion prevention watching the SSH service on the systemd journal
 - Unattended security upgrades enabled and verified
+- Wi-Fi and Bluetooth disabled at the device tree level
+- mDNS responder disabled, service and socket
+- Listening port baseline recorded for later comparison
+- Time synchronization verified
+- Bootloader firmware updated
 - Private key backed up to a second location
+
+[Detail](phases/phase-02-host-hardening.md)
 
 ### Phase 3 - Mesh VPN and network isolation
 
-- Install the VPN client and join the tailnet
-- MFA on the VPN account and on its identity provider
-- Handle key expiry so the host does not silently drop off
-- Access-control policy that tags the host and restricts which devices reach it
-- Interface-aware firewall rules. Inbound on the VPN interface only, nothing
-  inbound on the wired interface
+- VPN client installed on the host and joined to the tailnet
+- MFA enabled at the identity provider, recovery codes stored offline
+- Key expiry disabled on the host, retained on client devices
+- Default-deny access policy with a single explicit grant
+- Provider's own SSH service removed from the policy
+- Host tagged, client devices left under user ownership
+- Firewall rewritten to accept SSH on the VPN interface only
+- Local network path confirmed closed
+
+[Detail](phases/phase-03-mesh-vpn-isolation.md)
 
 ### Phase 4 - Isolation verification
 
