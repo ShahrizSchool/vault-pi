@@ -54,10 +54,13 @@ not by reading its configuration.
 
 ### Phase 4 - Isolation verification
 
-- Attempt SSH and the application port from a LAN device and confirm refusal
-- Port scan the host from the LAN and confirm nothing answers
-- Confirm the host is unreachable from the public internet
-- Record the results
+- Scanned from a non-member device on the local network, all ports filtered
+- SSH to the local address times out, VPN path works at the same moment
+- Tested from an outside network against the public IPv6 address, no connection
+- Confirmed the test path itself before trusting the negative result
+- Results recorded as evidence
+
+[Phase 4 Report](phases/phase-04-isolation-verification.md)
 
 ### Phase 5 - Container runtime installation
 
